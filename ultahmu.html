@@ -24,30 +24,23 @@
                         serif: ['"Playfair Display"', 'serif'],
                     },
                     animation: {
-                        'float-slow': 'float 8s ease-in-out infinite',
-                        'float-medium': 'float 6s ease-in-out infinite',
-                        'float-fast': 'float 4s ease-in-out infinite',
                         'flicker': 'flicker 0.6s infinite alternate',
                         'smoke': 'smoke 1.5s ease-out forwards',
-                        'pulse-glow': 'pulseGlow 2s infinite',
+                        'fade-in': 'fadeIn 0.4s ease-out forwards',
                     },
                     keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-                            '50%': { transform: 'translateY(-25px) rotate(3deg)' },
-                        },
                         flicker: {
                             '0%': { transform: 'scale(1) rotate(-2deg)', opacity: '0.95' },
                             '50%': { transform: 'scale(1.08) rotate(2deg)', opacity: '1' },
                             '100%': { transform: 'scale(0.95) rotate(-1deg)', opacity: '0.9' },
                         },
                         smoke: {
-                            '0%': { transform: 'translateY(0) scale(0.5)', opacity: '0.8' },
+                            '0%': { transform: 'translateY(0) scale(0.5)', opacity: '0.85' },
                             '100%': { transform: 'translateY(-35px) scale(2)', opacity: '0' },
                         },
-                        pulseGlow: {
-                            '0%, 100%': { boxShadow: '0 0 15px rgba(244, 114, 182, 0.5)' },
-                            '50%': { boxShadow: '0 0 30px rgba(244, 114, 182, 0.9)' },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
                         }
                     }
                 }
@@ -72,11 +65,11 @@
 
         /* Efek Kaca (Glassmorphism) */
         .glass-card {
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 20px 40px -15px rgba(236, 72, 153, 0.15), 0 10px 20px -10px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow: 0 20px 40px -15px rgba(236, 72, 153, 0.16), 0 10px 20px -10px rgba(0, 0, 0, 0.05);
         }
 
         /* Animasi Balon Terbang ke Atas */
@@ -132,14 +125,14 @@
         }
     </style>
 </head>
-<body class="min-h-screen text-slate-800 antialiased selection:bg-pink-300 selection:text-pink-900 relative">
+<body class="min-h-screen text-slate-800 antialiased selection:bg-pink-300 selection:text-pink-900 relative flex flex-col">
 
     <!-- Container Balon Melayang di Latar Belakang -->
     <div id="balloons-wrapper" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
 
     <!-- Navigasi / Kontrol Mengambang di Bagian Atas -->
     <header class="sticky top-0 z-40 px-4 py-3 sm:px-8">
-        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 glass-card rounded-full px-5 py-2.5">
+        <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3 glass-card rounded-full px-5 py-2.5">
             <div class="flex items-center gap-2.5">
                 <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-tr from-pink-500 to-amber-400 text-white shadow-md">
                     <i class="fa-solid fa-cake-candles"></i>
@@ -166,10 +159,10 @@
     </header>
 
     <!-- Konten Utama -->
-    <main class="relative z-10 max-w-4xl mx-auto px-4 pt-6 pb-20 sm:px-6 space-y-12">
+    <main class="relative z-10 flex-1 flex items-center justify-center max-w-3xl w-full mx-auto px-4 py-6 sm:px-6">
 
-        <!-- Bagian 1: Kartu Ucapan Utama (Glassmorphism) -->
-        <section class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden transition-all">
+        <!-- Kartu Ucapan Utama (Glassmorphism) -->
+        <section class="glass-card w-full rounded-3xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden transition-all">
             <!-- Dekorasi Kilau Sudut -->
             <div class="absolute -top-16 -right-16 w-48 h-48 bg-pink-300/30 rounded-full blur-2xl pointer-events-none"></div>
             <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-amber-300/30 rounded-full blur-2xl pointer-events-none"></div>
@@ -177,7 +170,7 @@
             <!-- Lencana Usia -->
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-100 to-amber-100 border border-pink-200/60 text-pink-700 font-semibold text-xs sm:text-sm mb-5 shadow-sm">
                 <i class="fa-solid fa-sparkles text-amber-500"></i>
-                <span>Merayakan Usia ke-<span id="display-age" class="font-bold text-rose-600">25</span> Tahun</span>
+                <span>Merayakan Usia ke-<span id="display-age" class="font-bold text-rose-600">21</span> Tahun</span>
                 <i class="fa-solid fa-sparkles text-amber-500"></i>
             </div>
 
@@ -185,7 +178,7 @@
             <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-3 leading-tight">
                 Selamat Ulang Tahun, <br class="sm:hidden">
                 <span id="display-name" class="bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 bg-clip-text text-transparent">
-                    Alya Putri!
+                    shefiraaaa!
                 </span>
             </h1>
 
@@ -195,7 +188,7 @@
             </p>
 
             <!-- Isi Pesan Ucapan -->
-            <div class="max-w-2xl mx-auto bg-white/50 rounded-2xl p-5 sm:p-7 border border-white/70 shadow-inner mb-8">
+            <div class="max-w-2xl mx-auto bg-white/55 rounded-2xl p-5 sm:p-7 border border-white/75 shadow-inner mb-8">
                 <p id="display-message" class="text-slate-700 text-base sm:text-lg leading-relaxed whitespace-pre-line font-normal">
                     Di hari yang sangat istimewa ini, semoga segala impian dan harapan terbaikmu perlahan menjadi kenyataan. Terima kasih telah menjadi pribadi yang selalu membawa kehangatan dan keceriaan bagi orang-orang di sekitarmu.
 
@@ -207,7 +200,7 @@
                 </div>
             </div>
 
-            <!-- Bagian 2: Kue Ulang Tahun Interaktif -->
+            <!-- Kue Ulang Tahun Interaktif -->
             <div class="pt-2 pb-4">
                 <div class="inline-block bg-amber-50/90 border border-amber-200/80 rounded-2xl px-5 py-2.5 mb-6 shadow-sm">
                     <p id="cake-instruction" class="text-sm sm:text-base font-semibold text-amber-800 flex items-center justify-center gap-2">
@@ -222,13 +215,9 @@
                     <div id="candles-container" class="flex items-end justify-center gap-6 sm:gap-8 z-20 mb-[-6px]">
                         <!-- Lilin 1 -->
                         <button type="button" onclick="blowCandle(0)" aria-label="Tiup Lilin 1" class="candle-btn group relative flex flex-col items-center focus:outline-none p-2 -m-2 cursor-pointer transition-transform hover:scale-110">
-                            <!-- Api Lilin -->
                             <div id="flame-0" class="flame w-4 h-6 sm:w-5 sm:h-7 animate-flicker mb-0.5 transition-all duration-300"></div>
-                            <!-- Asap (Muncul setelah ditiup) -->
                             <div id="smoke-0" class="hidden absolute -top-4 w-3 h-3 rounded-full bg-slate-300/80 blur-[2px]"></div>
-                            <!-- Sumbu -->
                             <div class="w-0.5 h-2 bg-slate-700"></div>
-                            <!-- Batang Lilin -->
                             <div class="w-3.5 sm:w-4 h-12 sm:h-14 rounded-t-md bg-gradient-to-b from-pink-300 via-white to-pink-300 border border-pink-200 shadow-sm relative overflow-hidden">
                                 <div class="w-full h-2 bg-pink-500/40 rotate-12 mt-2"></div>
                                 <div class="w-full h-2 bg-pink-500/40 rotate-12 mt-3"></div>
@@ -261,7 +250,6 @@
 
                     <!-- Tingkat Atas Kue -->
                     <div class="w-44 sm:w-52 h-14 sm:h-16 bg-gradient-to-r from-rose-300 via-pink-200 to-rose-300 rounded-t-2xl relative shadow-md border-b-4 border-rose-400/40 z-10">
-                        <!-- Lelehan Krim Putih -->
                         <div class="flex justify-around w-full">
                             <div class="w-6 h-5 bg-white rounded-b-full shadow-sm"></div>
                             <div class="w-7 h-7 bg-white rounded-b-full shadow-sm"></div>
@@ -269,7 +257,6 @@
                             <div class="w-7 h-6 bg-white rounded-b-full shadow-sm"></div>
                             <div class="w-6 h-5 bg-white rounded-b-full shadow-sm"></div>
                         </div>
-                        <!-- Taburan Meses Warna-warni -->
                         <span class="absolute top-2 left-6 w-2 h-1 bg-amber-400 rounded-full rotate-45"></span>
                         <span class="absolute top-3 left-20 w-2 h-1 bg-sky-400 rounded-full -rotate-12"></span>
                         <span class="absolute top-2 right-10 w-2 h-1 bg-emerald-400 rounded-full rotate-45"></span>
@@ -277,7 +264,6 @@
 
                     <!-- Tingkat Bawah Kue -->
                     <div class="w-60 sm:w-72 h-16 sm:h-20 bg-gradient-to-r from-pink-400 via-rose-400 to-pink-400 rounded-t-2xl rounded-b-lg relative shadow-lg z-10">
-                        <!-- Lelehan Krim Pink Muda -->
                         <div class="flex justify-around w-full">
                             <div class="w-8 h-6 bg-pink-100 rounded-b-full shadow-sm"></div>
                             <div class="w-9 h-8 bg-pink-100 rounded-b-full shadow-sm"></div>
@@ -286,7 +272,6 @@
                             <div class="w-8 h-6 bg-pink-100 rounded-b-full shadow-sm"></div>
                             <div class="w-7 h-5 bg-pink-100 rounded-b-full shadow-sm"></div>
                         </div>
-                        <!-- Pita Hiasan Tengah -->
                         <div class="absolute bottom-3 inset-x-0 h-3 bg-amber-300/80 flex items-center justify-around px-4">
                             <span class="w-2 h-2 rounded-full bg-white"></span>
                             <span class="w-2 h-2 rounded-full bg-white"></span>
@@ -299,7 +284,7 @@
                     <!-- Piring Kue -->
                     <div class="w-72 sm:w-80 h-4 bg-gradient-to-r from-slate-200 via-white to-slate-200 rounded-full shadow-xl border border-slate-300/60 -mt-1"></div>
 
-                    <!-- Tombol Nyalakan Ulang Lilin (Tersembunyi sampai semua lilin padam) -->
+                    <!-- Tombol Nyalakan Ulang Lilin -->
                     <div id="relight-wrapper" class="hidden mt-6 animate-fade-in">
                         <button onclick="relightCandles()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm shadow-lg shadow-amber-500/30 transition-all active:scale-95">
                             <i class="fa-solid fa-fire"></i>
@@ -314,81 +299,6 @@
                 <button onclick="fireConfettiBurst()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-pink-50 text-pink-600 font-bold text-sm sm:text-base shadow-md border border-pink-200 transition-all hover:shadow-lg active:scale-95">
                     <span>🎉 Sebar Konfeti Lagi!</span>
                 </button>
-            </div>
-        </section>
-
-        <!-- Bagian 3: Galeri Foto Kenangan Responsif -->
-        <section class="glass-card rounded-3xl p-6 sm:p-10">
-            <div class="text-center mb-8">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-purple-100 text-purple-700 font-semibold text-xs uppercase tracking-wider mb-2">
-                    Momen Indah
-                </span>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
-                    Galeri Kenangan Manis
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base mt-1">
-                    Kumpulan momen penuh tawa yang tak terlupakan bersama orang tersayang
-                </p>
-            </div>
-
-            <!-- Grid Galeri Foto (1 kolom di mobile, 2 di tablet, 3 di desktop) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Kartu Foto 1 -->
-                <div class="group bg-white p-3.5 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-pink-50">
-                    <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-pink-100">
-                        <img
-                            src="https://placehold.co/600x450/fbcfe8/9d174d?text=Momen+Kebersamaan+1"
-                            onerror="this.onerror=null; this.src='https://placehold.co/600x450/fce7f3/be185d?text=Kenangan+Indah';"
-                            alt="Momen Kebersamaan 1"
-                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        >
-                        <div class="absolute top-2.5 right-2.5 bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-semibold text-pink-600 shadow-sm">
-                            <i class="fa-solid fa-heart mr-1"></i> Favorit
-                        </div>
-                    </div>
-                    <div class="pt-3.5 pb-1 px-1">
-                        <h3 class="font-bold text-slate-800 text-base">Tawa Tanpa Henti</h3>
-                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Setiap detik bersamamu selalu dipenuhi cerita seru dan kebahagiaan.</p>
-                    </div>
-                </div>
-
-                <!-- Kartu Foto 2 -->
-                <div class="group bg-white p-3.5 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-amber-50">
-                    <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-amber-100">
-                        <img
-                            src="https://placehold.co/600x450/fde68a/92400e?text=Petualangan+Seru+2"
-                            onerror="this.onerror=null; this.src='https://placehold.co/600x450/fef3c7/b45309?text=Petualangan+Seru';"
-                            alt="Petualangan Seru 2"
-                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        >
-                        <div class="absolute top-2.5 right-2.5 bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-semibold text-amber-600 shadow-sm">
-                            <i class="fa-solid fa-star mr-1"></i> Spesial
-                        </div>
-                    </div>
-                    <div class="pt-3.5 pb-1 px-1">
-                        <h3 class="font-bold text-slate-800 text-base">Langkah & Mimpi Baru</h3>
-                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Teruslah menjelajah dan meraih hal-hal luar biasa di tahun ini.</p>
-                    </div>
-                </div>
-
-                <!-- Kartu Foto 3 -->
-                <div class="group bg-white p-3.5 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-indigo-50 sm:col-span-2 lg:col-span-1">
-                    <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-indigo-100">
-                        <img
-                            src="https://placehold.co/600x450/c7d2fe/3730a3?text=Perayaan+Hari+Ini+3"
-                            onerror="this.onerror=null; this.src='https://placehold.co/600x450/e0e7ff/4338ca?text=Selamat+Ulang+Tahun';"
-                            alt="Perayaan Hari Ini 3"
-                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        >
-                        <div class="absolute top-2.5 right-2.5 bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs font-semibold text-indigo-600 shadow-sm">
-                            <i class="fa-solid fa-cake-candles mr-1"></i> Hari Ini
-                        </div>
-                    </div>
-                    <div class="pt-3.5 pb-1 px-1">
-                        <h3 class="font-bold text-slate-800 text-base">Babak Baru yang Cerah</h3>
-                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Semoga tahun ini membawa lebih banyak berkah dan senyuman.</p>
-                    </div>
-                </div>
             </div>
         </section>
 
@@ -416,9 +326,9 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="sm:col-span-2">
                         <label for="input-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                            Nama Penerima
+                            shefiraa
                         </label>
-                        <input type="text" id="input-name" required placeholder="Contoh: Alya Putri"
+                        <input type="text" id="input-name" required placeholder="Contoh: shefiraaaa!"
                             class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none text-slate-800 text-sm transition-all">
                     </div>
                     <div>
@@ -440,7 +350,7 @@
 
                 <div>
                     <label for="input-sender" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Dari (Nama Pengirim)
+                        Dari (paiisih)
                     </label>
                     <input type="text" id="input-sender" required placeholder="Contoh: Sahabat & Keluarga"
                         class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none text-slate-800 text-sm transition-all">
@@ -458,7 +368,7 @@
         </div>
     </div>
 
-    <!-- Notifikasi Toast Pengganti alert() -->
+    <!-- Notifikasi Toast -->
     <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-slate-900/90 backdrop-blur-md text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium border border-white/10">
             <span id="toast-icon" class="text-amber-400 text-base">🎉</span>
@@ -473,10 +383,9 @@
         // ==========================================
         function fireConfettiBurst() {
             if (typeof confetti === 'undefined') return;
-            
+
             const colors = ['#ec4899', '#f43f5e', '#fbbf24', '#38bdf8', '#a855f7'];
-            
-            // Ledakan dari kiri dan kanan bawah
+
             confetti({
                 particleCount: 65,
                 angle: 60,
@@ -493,26 +402,40 @@
             });
         }
 
+        function fireGrandCelebration() {
+            if (typeof confetti === 'undefined') return;
+
+            const colors = ['#ec4899', '#f43f5e', '#fbbf24', '#38bdf8', '#a855f7', '#34d399'];
+            confetti({
+                particleCount: 140,
+                spread: 95,
+                origin: { y: 0.55 },
+                colors: colors
+            });
+        }
+
         // ==========================================
         // 2. BALON MELAYANG DI LATAR BELAKANG
         // ==========================================
         function createBalloons() {
             const wrapper = document.getElementById('balloons-wrapper');
+            if (!wrapper) return;
+
             const balloonColors = [
-                { body: '#f472b6', highlight: '#fbcfe8' }, // Pink
-                { body: '#fbbf24', highlight: '#fef3c7' }, // Kuning Emas
-                { body: '#60a5fa', highlight: '#dbeafe' }, // Biru Langit
-                { body: '#c084fc', highlight: '#f3e8ff' }, // Ungu Pastel
-                { body: '#fb7185', highlight: '#ffe4e6' }  // Rose
+                { body: '#f472b6', highlight: '#fbcfe8' },
+                { body: '#fbbf24', highlight: '#fef3c7' },
+                { body: '#60a5fa', highlight: '#dbeafe' },
+                { body: '#c084fc', highlight: '#f3e8ff' },
+                { body: '#fb7185', highlight: '#ffe4e6' }
             ];
 
             const totalBalloons = 14;
             for (let i = 0; i < totalBalloons; i++) {
                 const color = balloonColors[i % balloonColors.length];
-                const leftPos = Math.floor(Math.random() * 94) + 2; // 2% - 96%
-                const duration = Math.floor(Math.random() * 12) + 14; // 14s - 26s
-                const delay = Math.floor(Math.random() * 15); // 0s - 15s
-                const scale = (Math.random() * 0.4 + 0.75).toFixed(2); // 0.75 - 1.15
+                const leftPos = Math.floor(Math.random() * 94) + 2;
+                const duration = Math.floor(Math.random() * 12) + 14;
+                const delay = Math.floor(Math.random() * 15);
+                const scale = (Math.random() * 0.4 + 0.75).toFixed(2);
 
                 const balloonEl = document.createElement('div');
                 balloonEl.className = 'balloon-container';
@@ -521,221 +444,212 @@
                 balloonEl.style.animationDelay = `-${delay}s`;
                 balloonEl.style.transform = `scale(${scale})`;
 
-                // Menggunakan SVG inline untuk balon yang halus dan tajam
                 balloonEl.innerHTML = `
                     <svg width="64" height="96" viewBox="0 0 64 96" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M32 64C32 74 26 82 32 94" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
                         <ellipse cx="32" cy="30" rx="24" ry="29" fill="${color.body}"/>
                         <polygon points="32,58 27,63 37,63" fill="${color.body}"/>
-                        <ellipse cx="23" cy="20" rx="5" ry="10" transform="rotate(-20 23 20)" fill="${color.highlight}" fill-opacity="0.7"/>
+                        <ellipse cx="23" cy="20" rx="5" ry="9" transform="rotate(-22 23 20)" fill="${color.highlight}" fill-opacity="0.65"/>
                     </svg>
                 `;
+
                 wrapper.appendChild(balloonEl);
             }
         }
 
         // ==========================================
-        // 3. KUE ULANG TAHUN & LILIN INTERAKTIF
+        // 3. INTERAKSI LILIN KUE ULANG TAHUN
         // ==========================================
-        let candlesLit = [true, true, true];
+        const candleLit = [true, true, true];
+
+        function playBlowSound() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+
+            try {
+                const ctx = new AudioCtx();
+                const bufferSize = ctx.sampleRate * 0.25;
+                const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+                }
+
+                const noise = ctx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 900;
+
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(0.18, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+
+                noise.start();
+                noise.stop(ctx.currentTime + 0.25);
+            } catch (_) {}
+        }
 
         function blowCandle(index) {
-            if (!candlesLit[index]) return;
+            if (!candleLit[index]) return;
+            candleLit[index] = false;
 
-            candlesLit[index] = false;
             const flame = document.getElementById(`flame-${index}`);
             const smoke = document.getElementById(`smoke-${index}`);
 
-            // Matikan api
-            flame.classList.add('opacity-0', 'scale-0');
-            flame.classList.remove('animate-flicker');
+            if (flame) {
+                flame.classList.remove('animate-flicker');
+                flame.style.transform = 'scale(0)';
+                flame.style.opacity = '0';
+                setTimeout(() => {
+                    flame.classList.add('hidden');
+                }, 250);
+            }
 
-            // Tampilkan animasi asap
-            smoke.classList.remove('hidden');
-            smoke.classList.add('animate-smoke');
+            if (smoke) {
+                smoke.classList.remove('hidden', 'animate-smoke');
+                void smoke.offsetWidth;
+                smoke.classList.add('animate-smoke');
+            }
 
-            // Suara tiupan angin lembut menggunakan Web Audio API
             playBlowSound();
 
-            // Cek apakah semua lilin sudah ditiup
-            if (candlesLit.every(lit => !lit)) {
-                const instruction = document.getElementById('cake-instruction');
-                instruction.innerHTML = `
-                    <i class="fa-solid fa-party-horn text-pink-600"></i>
-                    <span class="text-pink-700">Yeay! Semua lilin telah ditiup! Semoga permohonanmu terkabul! 🥳</span>
-                `;
-                document.getElementById('relight-wrapper').classList.remove('hidden');
-                
-                // Ledakan konfeti besar saat semua lilin padam
-                if (typeof confetti !== 'undefined') {
-                    confetti({
-                        particleCount: 150,
-                        spread: 90,
-                        origin: { y: 0.6 }
-                    });
+            const remaining = candleLit.filter(Boolean).length;
+            const instruction = document.getElementById('cake-instruction');
+
+            if (remaining > 0) {
+                if (instruction) {
+                    instruction.innerHTML = `<i class="fa-solid fa-wind text-sky-500"></i><span>Bagus! Masih ada ${remaining} lilin menyala, klik lagi untuk meniupnya!</span>`;
                 }
-                showToast('Selamat! Permohonanmu telah dikirim ke langit ✨', '🎂');
+            } else {
+                if (instruction) {
+                    instruction.innerHTML = `<i class="fa-solid fa-party-horn text-rose-500"></i><span>Yey! Permohonanmu terkabul, selamat ulang tahun! 🎉</span>`;
+                }
+                fireGrandCelebration();
+                showToast('🎊', 'Semua lilin padam! Semoga semua harapanmu terwujud!');
+                const relightWrapper = document.getElementById('relight-wrapper');
+                if (relightWrapper) {
+                    relightWrapper.classList.remove('hidden');
+                }
             }
         }
 
         function relightCandles() {
-            candlesLit = [true, true, true];
-            for (let i = 0; i < 3; i++) {
+            for (let i = 0; i < candleLit.length; i++) {
+                candleLit[i] = true;
                 const flame = document.getElementById(`flame-${i}`);
                 const smoke = document.getElementById(`smoke-${i}`);
 
-                flame.classList.remove('opacity-0', 'scale-0');
-                flame.classList.add('animate-flicker');
+                if (flame) {
+                    flame.classList.remove('hidden');
+                    flame.style.transform = 'scale(1)';
+                    flame.style.opacity = '1';
+                    flame.classList.add('animate-flicker');
+                }
 
-                smoke.classList.add('hidden');
-                smoke.classList.remove('animate-smoke');
+                if (smoke) {
+                    smoke.classList.add('hidden');
+                    smoke.classList.remove('animate-smoke');
+                }
+            }
+
+            const relightWrapper = document.getElementById('relight-wrapper');
+            if (relightWrapper) {
+                relightWrapper.classList.add('hidden');
             }
 
             const instruction = document.getElementById('cake-instruction');
-            instruction.innerHTML = `
-                <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
-                <span>Buat permohonan, lalu klik lilin pada kue untuk meniupnya!</span>
-            `;
-            document.getElementById('relight-wrapper').classList.add('hidden');
+            if (instruction) {
+                instruction.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i><span>Lilin menyala lagi! Klik untuk meniupnya.</span>`;
+            }
         }
 
         // ==========================================
-        // 4. WEB AUDIO API (MELODI HAPPY BIRTHDAY)
+        // 4. MUSIK LATAR MELODI (WEB AUDIO API)
         // ==========================================
         let audioCtx = null;
-        let isPlaying = false;
-        let melodyTimeout = null;
-        let currentNoteIndex = 0;
+        let isPlayingMusic = false;
+        let musicTimeoutId = null;
 
-        // Frekuensi nada (Hz) untuk lagu "Happy Birthday to You"
-        const NOTES = {
-            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
-            G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25
-        };
-
-        // Urutan nada dan durasi (dalam milidetik)
-        const HAPPY_BIRTHDAY_MELODY = [
-            { freq: NOTES.C4, dur: 300 }, { freq: NOTES.C4, dur: 200 }, { freq: NOTES.D4, dur: 500 },
-            { freq: NOTES.C4, dur: 500 }, { freq: NOTES.F4, dur: 500 }, { freq: NOTES.E4, dur: 900 },
-
-            { freq: NOTES.C4, dur: 300 }, { freq: NOTES.C4, dur: 200 }, { freq: NOTES.D4, dur: 500 },
-            { freq: NOTES.C4, dur: 500 }, { freq: NOTES.G4, dur: 500 }, { freq: NOTES.F4, dur: 900 },
-
-            { freq: NOTES.C4, dur: 300 }, { freq: NOTES.C4, dur: 200 }, { freq: NOTES.C5, dur: 500 },
-            { freq: NOTES.A4, dur: 500 }, { freq: NOTES.F4, dur: 500 }, { freq: NOTES.E4, dur: 500 }, { freq: NOTES.D4, dur: 900 },
-
-            { freq: NOTES.Bb4, dur: 300 }, { freq: NOTES.Bb4, dur: 200 }, { freq: NOTES.A4, dur: 500 },
-            { freq: NOTES.F4, dur: 500 }, { freq: NOTES.G4, dur: 500 }, { freq: NOTES.F4, dur: 1100 }
+        const happyBirthdayMelody = [
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.2 }, { f: 293.66, d: 0.55 },
+            { f: 261.63, d: 0.55 }, { f: 349.23, d: 0.55 }, { f: 329.63, d: 1.0 },
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.2 }, { f: 293.66, d: 0.55 },
+            { f: 261.63, d: 0.55 }, { f: 392.00, d: 0.55 }, { f: 349.23, d: 1.0 },
+            { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.2 }, { f: 523.25, d: 0.55 },
+            { f: 440.00, d: 0.55 }, { f: 349.23, d: 0.55 }, { f: 329.63, d: 0.55 },
+            { f: 293.66, d: 0.9 },
+            { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.2 }, { f: 440.00, d: 0.55 },
+            { f: 349.23, d: 0.55 }, { f: 392.00, d: 0.55 }, { f: 349.23, d: 1.1 }
         ];
 
-        function initAudio() {
-            if (!audioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AudioContextClass();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
+        function playMelodyLoop(noteIndex = 0) {
+            if (!isPlayingMusic || !audioCtx) return;
 
-        function playTone(frequency, durationMs) {
-            if (!audioCtx || !isPlaying) return;
+            const note = happyBirthdayMelody[noteIndex % happyBirthdayMelody.length];
+            const now = audioCtx.currentTime;
 
             const osc = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
+            const gain = audioCtx.createGain();
 
-            // Menggunakan gelombang triangle agar terdengar lembut seperti kotak musik / piano elektrik
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+            osc.frequency.setValueAtTime(note.f, now);
 
-            // Envelope ADSR lembut agar tidak terdengar bunyi klik kasar
-            const now = audioCtx.currentTime;
-            const durationSec = durationMs / 1000;
-            gainNode.gain.setValueAtTime(0.001, now);
-            gainNode.gain.exponentialRampToValueAtTime(0.18, now + 0.04);
-            gainNode.gain.exponentialRampToValueAtTime(0.001, now + durationSec);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.09, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + note.d * 0.92);
 
-            osc.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
 
             osc.start(now);
-            osc.stop(now + durationSec + 0.02);
-        }
+            osc.stop(now + note.d);
 
-        // Efek suara tiupan angin halus saat lilin diklik
-        function playBlowSound() {
-            try {
-                initAudio();
-                const bufferSize = audioCtx.sampleRate * 0.35;
-                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = Math.random() * 2 - 1;
-                }
-
-                const noise = audioCtx.createBufferSource();
-                noise.buffer = buffer;
-
-                const filter = audioCtx.createBiquadFilter();
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(450, audioCtx.currentTime);
-
-                const gain = audioCtx.createGain();
-                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
-
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(audioCtx.destination);
-
-                noise.start();
-            } catch (e) {
-                // Abaikan jika browser memblokir audio sebelum interaksi penuh
-            }
-        }
-
-        function scheduleNextNote() {
-            if (!isPlaying) return;
-
-            const note = HAPPY_BIRTHDAY_MELODY[currentNoteIndex];
-            playTone(note.freq, note.dur);
-
-            currentNoteIndex = (currentNoteIndex + 1) % HAPPY_BIRTHDAY_MELODY.length;
-            const pauseBetweenPhrases = currentNoteIndex === 0 ? 1200 : 60;
-
-            melodyTimeout = setTimeout(scheduleNextNote, note.dur + pauseBetweenPhrases);
+            const pauseAfter = noteIndex % happyBirthdayMelody.length === happyBirthdayMelody.length - 1 ? 1100 : 60;
+            musicTimeoutId = setTimeout(() => {
+                playMelodyLoop(noteIndex + 1);
+            }, note.d * 1000 + pauseAfter);
         }
 
         function toggleMusic() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
             const icon = document.getElementById('music-icon');
             const text = document.getElementById('music-text');
-            const btn = document.getElementById('music-toggle-btn');
 
-            if (!isPlaying) {
-                initAudio();
-                isPlaying = true;
-                icon.className = 'fa-solid fa-volume-high animate-pulse';
-                text.textContent = 'Musik Aktif';
-                btn.classList.add('ring-2', 'ring-pink-300', 'bg-pink-50');
-                scheduleNextNote();
-                showToast('Memutar melodi Selamat Ulang Tahun 🎵', '🎶');
+            if (!isPlayingMusic) {
+                if (!audioCtx && AudioCtx) {
+                    audioCtx = new AudioCtx();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isPlayingMusic = true;
+                if (icon) icon.className = 'fa-solid fa-volume-high';
+                if (text) text.textContent = 'Hentikan Musik';
+                playMelodyLoop(0);
+                showToast('🎵', 'Melodi ulang tahun diputar!');
             } else {
-                isPlaying = false;
-                clearTimeout(melodyTimeout);
-                icon.className = 'fa-solid fa-volume-xmark';
-                text.textContent = 'Putar Musik';
-                btn.classList.remove('ring-2', 'ring-pink-300', 'bg-pink-50');
+                isPlayingMusic = false;
+                clearTimeout(musicTimeoutId);
+                if (icon) icon.className = 'fa-solid fa-volume-xmark';
+                if (text) text.textContent = 'Putar Musik';
+                showToast('🔇', 'Musik dihentikan.');
             }
         }
 
         // ==========================================
-        // 5. KUSTOMISASI NAMA, USIA & PESAN UCAPAN
+        // 5. MODAL KUSTOMISASI NAMA & PESAN
         // ==========================================
         function openEditModal() {
             const modal = document.getElementById('edit-modal');
-            document.getElementById('input-name').value = document.getElementById('display-name').textContent.trim().replace(/!$/, '');
+            document.getElementById('input-name').value = document.getElementById('display-name').textContent.trim();
             document.getElementById('input-age').value = document.getElementById('display-age').textContent.trim();
-            document.getElementById('input-message').value = document.getElementById('display-message').textContent.trim();
+            document.getElementById('input-message').value = document.getElementById('display-message').textContent.trim().replace(/\n\s*\n/g, '\n\n');
             document.getElementById('input-sender').value = document.getElementById('display-sender').textContent.trim();
 
             modal.classList.remove('hidden');
@@ -751,46 +665,53 @@
         function saveCustomizations(event) {
             event.preventDefault();
 
-            const newName = document.getElementById('input-name').value.trim();
-            const newAge = document.getElementById('input-age').value.trim();
-            const newMessage = document.getElementById('input-message').value.trim();
-            const newSender = document.getElementById('input-sender').value.trim();
+            const name = document.getElementById('input-name').value.trim();
+            const age = document.getElementById('input-age').value.trim();
+            const message = document.getElementById('input-message').value.trim();
+            const sender = document.getElementById('input-sender').value.trim();
 
-            if (newName) document.getElementById('display-name').textContent = `${newName}!`;
-            if (newAge) document.getElementById('display-age').textContent = newAge;
-            if (newMessage) document.getElementById('display-message').textContent = newMessage;
-            if (newSender) document.getElementById('display-sender').textContent = newSender;
-
-            // Update judul tab browser
-            document.title = `Selamat Ulang Tahun, ${newName}! 🎉`;
+            if (name) document.getElementById('display-name').textContent = name;
+            if (age) document.getElementById('display-age').textContent = age;
+            if (message) document.getElementById('display-message').textContent = message;
+            if (sender) document.getElementById('display-sender').textContent = sender;
 
             closeEditModal();
             fireConfettiBurst();
-            showToast('Kartu ucapan berhasil diperbarui!', '✨');
+            showToast('✨', 'Kartu ucapan berhasil diperbarui!');
         }
 
-        // Fungsi Notifikasi Toast (Pengganti alert)
-        let toastTimer = null;
-        function showToast(message, icon = '🎉') {
+        // ==========================================
+        // 6. NOTIFIKASI TOAST
+        // ==========================================
+        let toastTimeout = null;
+        function showToast(iconText, messageText) {
             const toast = document.getElementById('toast-notification');
-            document.getElementById('toast-message').textContent = message;
-            document.getElementById('toast-icon').textContent = icon;
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-message');
+
+            if (!toast || !icon || !msg) return;
+
+            icon.textContent = iconText;
+            msg.textContent = messageText;
 
             toast.classList.remove('translate-y-24', 'opacity-0');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3500);
+            }, 3000);
         }
 
-        // Tutup modal jika mengklik area luar kotak modal
-        document.getElementById('edit-modal').addEventListener('click', function(e) {
+        // Menutup modal jika klik area gelap di luar kotak modal
+        document.getElementById('edit-modal').addEventListener('click', function (e) {
             if (e.target === this) {
                 closeEditModal();
             }
         });
 
-        // Inisialisasi saat halaman selesai dimuat
+        // Inisialisasi saat halaman siap
         window.addEventListener('DOMContentLoaded', () => {
             createBalloons();
             setTimeout(fireConfettiBurst, 400);
